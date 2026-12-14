@@ -1,10 +1,10 @@
 cross-sectional-equity-ranking
 
-Testing ridge regression vs. tree models to rank 7 major U.S. stocks over 20 day trading periods using walk-forward validation. 
+Testing ridge regression vs. tree models to rank 7 major U.S. stocks over 20 day trading periods using walk forward validation. 
 
  -What This Project Is About
 
-Predicting exact future stock prices is nearly impossible because daily market movements are mostly random noise. Instead of guessing dollar prices, this project solves a simpler problem called cross-sectional ranking. Every 20 trading days, the model lines up 7 major U.S. tech/consumer stocks (AAPL,MSFT, GOOGL, AMZN, NVDA, META, TSLA) side-by-side and ranks them from #1 to #7 relative to each other.
+Predicting exact future stock prices is nearly impossible because daily market movements are mostly random noise. Instead of guessing dollar prices, this project solves a simpler problem called cross sectional ranking. Every 20 trading days, the model lines up 7 major U.S. tech/consumer stocks (AAPL,MSFT, GOOGL, AMZN, NVDA, META, TSLA) side-by-side and ranks them from #1 to #7 relative to each other.
 
 
 -Three Core Questions Tested
@@ -22,11 +22,11 @@ The model only sees historical price patterns available on that exact day such a
 
 2. Testing Without Cheating
 
-The model uses purged walk forward validation which means it is trained on the past and tested on the future. The model trained on past years starting in 2011, predicts the next unseen period, and then steps forward in time repeating the process until 2023. Because each prediction covers a 20-day window, the pipeline skips a 20-day buffer between training and testing data so no overlapping price movements ever leak across the split. Data from 2023 to 2026 was completely locked away while building and tuning the models. It was opened only once at the very end to see how well the winning model worked on brand-new data.
+The model uses purged walk forward validation which means it is trained on the past and tested on the future. The model trained on past years starting in 2011, predicts the next unseen period, and then steps forward in time repeating the process until 2023. Because each prediction covers a 20 day window, the pipeline skips a 20 day buffer between training and testing data so no overlapping price movements ever leak across the split. Data from 2023 to 2026 was completely locked away while building and tuning the models. It was opened only once at the very end to see how well the winning model worked on brand-new data.
 
 3. Sanity Checks Against False Discoveries
 
-Before trusting the final results, the winning model had to pass the Shuffled-Timeline Test (The timeline of stock returns was shifted out of alignment with the input features. If the model still looked good on scrambled data, its score would be exposed as a statistical mirage) and the Naive Baseline Check (The model was compared against a simple rule that just bets on each stock's historical average return, proving the model adds real value beyond riding long-term tech growth).
+Before trusting the final results, the winning model had to pass the Shuffled Timeline Test (The timeline of stock returns was shifted out of alignment with the input features. If the model still looked good on scrambled data, its score would be exposed as a statistical mirage) and the Naive Baseline Check (The model was compared against a simple rule that just bets on each stock's historical average return, proving the model adds real value beyond riding long-term tech growth).
 
 
 -Final Results 
@@ -42,11 +42,11 @@ Before trusting the final results, the winning model had to pass the Shuffled-Ti
 
 -Key Takeaways
 
-Tree-based models such as Random Forest and Gradient Boosting memorized past patterns that failed in the future. Heavily regularized ridge regression stayed steady across changing markets, meaning the simpler models beat smarter models. Without walk-forward splits, a 20-day purge gap, and drift baselines, it is easy to fool yourself into thinking a broken stock model works.
+Tree based models such as Random Forest and Gradient Boosting memorized past patterns that failed in the future. Heavily regularized ridge regression stayed steady across changing markets, meaning the simpler models beat smarter models. Without walk forward splits, a 20 day purge gap, and drift baselines, it is easy to fool yourself into thinking a broken stock model works.
 
 
 Development & AI Transparency
 
-I formulated the research questions, directed the experimental design , ran all experiments, caught unit-scaling bugs during validation, and verified every empirical result. The Python implementation code in the notebook and the formatting of the README were generated with assistance using Google Gemini under my direction and review.
+I formulated the research questions, directed the experimental design , ran all experiments, caught unit scaling bugs during validation, and verified every empirical result. The Python implementation code in the notebook and the formatting of the README were generated with assistance using Google Gemini under my direction and review.
 
 Disclaimer: This is an educational statistics and machine learning project. It is not financial or investment advice.

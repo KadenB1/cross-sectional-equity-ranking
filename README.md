@@ -1,52 +1,12 @@
 cross-sectional-equity-ranking
 
-Testing ridge regression vs. tree models to rank 7 major U.S. stocks over 20 day trading periods using walk forward validation. 
+Testing simple vs. complex models to rank 7 major U.S. stocks over 20 day trading periods.
 
- -What This Project Is About
+Main question: Which model can predict the winning stock over the next 20 trading days out of a group of 7 major U.S. stocks?
 
-Predicting exact future stock prices is nearly impossible because daily market movements are mostly random noise. Instead of guessing dollar prices, this project solves a simpler problem called cross sectional ranking. Every 20 trading days, the model lines up 7 major U.S. tech/consumer stocks (AAPL,MSFT, GOOGL, AMZN, NVDA, META, TSLA) side-by-side and ranks them from #1 to #7 relative to each other.
-
-
--Three Core Questions Tested
-1. Do complex machine learning models like Random Forests and Gradient Boosting beat a heavily constrained linear model like Ridge regression?
-2.  What happens if the model is tested strictly in chronological order without seeing future price trends?
-3.  How can it be proved the model is actually finding smart rankings rather than just blindly buying stocks that are historically successful?
+In this project, I wanted to try and predict which stock out of the group (AAPL,MSFT, GOOGL, AMZN, NVDA, META, TSLA) would be the most successful in the next 20 trading days. Different machine learning models like Random Forests and Gradient Boosting were compared with linear models like Ridge Regression to see which model was the most accurate. Models only could view price pattern history available on that exact day, and how each stock’s performance was compared to other stocks. Both models used walk forward validation, meaning that they were trained on past data and tested on the future results. The models starting training in 2011, and was tested to predict the next 20 day period. The process repeated until 2023 and the method skips 20 days between training and testing data to ensure their is no data leakage to give the models an advantage. 2023 to 2026 was only used at the very end to test the winning model on newer data and was not used during training and testing the models. The winning model also had to pass the shuffled timeline test and naive baseline check. The shuffled timeline means the timeline of stock returns was adjusted into different formats and time to see if the model still executed cleanly on mixed up data. The naive baseline check makes sure the model wasn’t just betting on the stock with the best history and actually analyzes data to make the pick. The best model was the Ridge_100000, which is a ridge regression model that shrinks all the noise and coefficients to almost zero, which forces signal to watch steady movement instead of chasing a random price spike. The rank accuracy was 0.0405, around 0.03 to 0.05 is considered a solid signal. The biggest takeaway I had from this project was that the simpler model beat the more complex model. To be honest I didn’t really understand how the complex model could be getting beaten, but it made sense in the end because the ridge regression model focused on small gains over a long period of time without reacting to big movement in prices. I also wanted to point out I did use Google Gemini to help produce and breakdown more complex coding cells. It was surprisingly helpful and I not only learned a lot about coding, but gained some knowledge about AI. I also watched youtube videos made by the following channels: Corey Schafer, Ryan O'Connell, Daniel Boctor, NeuralNine, Michael Hammer, and StatQuest with Josh Starmer. Overall, it was a great learning experience and I would definitely recommend it to anybody interested in financial coding and data analysis. 
 
 
--How the Experiment Was Built
-
-1. The Data & Features
-
-Stocks Analyzed: AAPL, MSFT, GOOGL, AMZN, NVDA, META, and TSLA (2011–2026).
-The model only sees historical price patterns available on that exact day such as recent momentum, volatility, and how each stock is performing compared to the other 6.
-
-2. Testing Without Cheating
-
-The model uses purged walk forward validation which means it is trained on the past and tested on the future. The model trained on past years starting in 2011, predicts the next unseen period, and then steps forward in time repeating the process until 2023. Because each prediction covers a 20 day window, the pipeline skips a 20 day buffer between training and testing data so no overlapping price movements ever leak across the split. Data from 2023 to 2026 was completely locked away while building and tuning the models. It was opened only once at the very end to see how well the winning model worked on brand-new data.
-
-3. Sanity Checks Against False Discoveries
-
-Before trusting the final results, the winning model had to pass the Shuffled Timeline Test (The timeline of stock returns was shifted out of alignment with the input features. If the model still looked good on scrambled data, its score would be exposed as a statistical mirage) and the Naive Baseline Check (The model was compared against a simple rule that just bets on each stock's historical average return, proving the model adds real value beyond riding long-term tech growth).
+Disclaimer: This is not financial or investment advice. This project was created for a learning experience, not investing.
 
 
--Final Results 
-
-1. The best model was the Ridge_100000, which is a linear model with heavy penalties on large weights, forcing it to stay conservative and ignore noise. 
-
-2.  Rank accuracy was 0.0405. Positive correlation between predicted rankings and actual 20-day performance. In stock data,  around 0.03–0.05 is considered a solid signal.
-
-3. Out-of-Sample R2 was +0.46%. Explains a positive share of unseen future return variation.
-
-4. Risk-Adjusted Return was   > 1.0. Strong return relative to risk, even after subtracting realistic trading costs. 
-
-
--Key Takeaways
-
-Tree based models such as Random Forest and Gradient Boosting memorized past patterns that failed in the future. Heavily regularized ridge regression stayed steady across changing markets, meaning the simpler models beat smarter models. Without walk forward splits, a 20 day purge gap, and drift baselines, it is easy to fool yourself into thinking a broken stock model works.
-
-
-Development & AI Transparency
-
-I formulated the research questions, directed the experimental design , ran all experiments, caught unit scaling bugs during validation, and verified every empirical result. The Python implementation code in the notebook and the formatting of the README were generated with assistance using Google Gemini under my direction and review.
-
-Disclaimer: This is an educational statistics and machine learning project. It is not financial or investment advice.
